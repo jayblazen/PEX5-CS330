@@ -10,7 +10,7 @@ import entities.projectiles.Pea;
 /** a plant that shoots peas
   */
 public class Peashooter extends Plant {
-  public static final int HEALTH = PvZ6.GAME_SPEED * 10;
+  public static final int HEALTH = 10;
   public static final int COST = 100;
   public static final int SHOT_INTERVAL = PvZ6.GAME_SPEED * 3;
 

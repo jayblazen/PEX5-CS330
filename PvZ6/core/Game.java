@@ -19,6 +19,8 @@ public class Game{
 
   private static Game theGame;
   private Lawn lawn;
+  private ZombieSpawner zombieSpawner;
+
 
   private ArrayList<Zombie> zombies;  
   private ArrayList<Plant> plants;  
@@ -47,12 +49,11 @@ public class Game{
      collisionSystem = new CollisionSystem();
       PvZ6.sunCollected = STARTING_SUN;
 
-     lawn = new Lawn(PvZ6.NUM_ROWS, PvZ6.NUM_COLS,
-         PvZ6.LAWN_LEFT_EDGE, 120);
+     lawn = new Lawn(PvZ6.NUM_ROWS, PvZ6.NUM_COLS, PvZ6.LAWN_LEFT_EDGE, 120);
 
      zombies = new ArrayList<>();
-     zombies.add(new Zombie(PvZ6.NUM_COLS*PvZ6.LAWN_SIZE + PvZ6.LAWN_LEFT_EDGE, 180));
-
+     zombieSpawner = new ZombieSpawner(lawn, zombies);
+     
      plants = new ArrayList<>();
      projectiles = new ArrayList<>();
      peashooterObservers = new ArrayList<>();
@@ -90,7 +91,11 @@ public class Game{
   public void update(){
     gardenManager.update();
     lawn.update();
-
+    int zombieCount = zombies.size();
+    zombieSpawner.update();
+    if (zombies.size() != zombieCount) {
+      notifyPeashootersOfZombieChange();
+    }
 
     for (Plant p : plants) {
         p.update();

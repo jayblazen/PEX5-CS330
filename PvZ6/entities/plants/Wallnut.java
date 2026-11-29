@@ -6,7 +6,6 @@ package entities.plants;
 //No special abilities beyond tanking zombie bites
 //Imports for PVZ6 and Game
 import core.PvZ6;
-import core.Game;
 
 public class Wallnut extends Plant{
     //2x health of a sunflower
