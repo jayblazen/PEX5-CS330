@@ -17,3 +17,9 @@ then applying my changes to the main branch.
 No outside resources were used for my sections and all work
 is my own. I added the image for Wallnuts, the Wallnut class,
 and updated the garden manager UI accordingly.
+
+Mason Casebeer
+I am responsible for implementing requirement B: the game ends when a zombie 
+reaches the left edge of the lawn
+Doc Statement:
+    no help recieved
