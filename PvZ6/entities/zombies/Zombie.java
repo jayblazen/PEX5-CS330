@@ -15,7 +15,7 @@ import entities.plants.Plant;
 public class Zombie {
   //constants
   public static final int DEFAULT_SIZE = PvZ6.LAWN_SIZE;
-  public static final int MOVE_INTERVAL = 5;
+  public static final int MOVE_INTERVAL = 1;
   public static final int HEALTH = 100;
   public static final int BITE_DAMAGE = 1;
   public static final int BITE_INTERVAL = PvZ6.GAME_SPEED;
@@ -107,5 +107,9 @@ public class Zombie {
 
   public CollisionShape getCollisionShape() {
     return collisionShape;
+  }
+
+  public boolean isOnLastColumn() {
+    return xPos <= PvZ6.LAWN_LEFT_EDGE;
   }
 }

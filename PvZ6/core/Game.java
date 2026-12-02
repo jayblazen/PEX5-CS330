@@ -61,7 +61,16 @@ public class Game{
 
 
   public void draw(){
-     update();
+
+    if(PvZ6.gameOver) {
+      PvZ6.background(0,0,0);
+      PvZ6.text("THE ZOMBIES ATE YOUR BRAINS",PvZ6.width/4,PvZ6.height/2);
+      //dont do anytihng else
+      return;
+    }
+  
+    update();
+
      PvZ6.background(0, 150, 0);   // middle green
      PvZ6.fill(50);                //dark gray
      PvZ6.rect(0, 0, PvZ6.LAWN_LEFT_EDGE, PvZ6.height); // place for plant buttons
@@ -103,6 +112,9 @@ public class Game{
 
     for (Zombie z : zombies) {
         z.update(findPlantInLane(z));
+        if(z.isOnLastColumn()) {
+          PvZ6.gameOver = true;
+        }
     }
 
     updateProjectiles();

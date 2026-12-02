@@ -43,6 +43,7 @@ public class PvZ6 extends JPanel {
   public static int mouseX;
   public static int mouseY;
   public static char key;
+  public static boolean gameOver;
 
   // only one image mode / text alignment is actually implemented below,
   // but these are kept so setup() can call imageMode()/textAlign() like before
@@ -106,6 +107,7 @@ public class PvZ6 extends JPanel {
     textAlign(LEFT, CENTER);
 
     game = new Game();
+    gameOver = false;
   }
 
   private static void draw() {
