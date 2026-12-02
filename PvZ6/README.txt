@@ -20,6 +20,10 @@ Documentation Statement:
     I used https://www.geeksforgeeks.org/java/java-directories-programs/ and https://www.youtube.com/watch?v=5Srjptsbd4Y&t=2 to help with the folders and outputing to an out folders
     
 
+PEX5 DOC: 
+Name: Mason Casebeer
+Doc Statement:
+    no help recieved
 
 PEXA- problems to fix:
 Problem A: sun Collected is global variable
