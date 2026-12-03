@@ -62,7 +62,7 @@ public class Game{
 
   public void draw(){
 
-    if(PvZ6.gameOver) {
+    if(PvZ6.getGameOver()) {
       PvZ6.background(0,0,0);
       PvZ6.text("THE ZOMBIES ATE YOUR BRAINS",PvZ6.width/4,PvZ6.height/2);
       //dont do anytihng else
@@ -113,7 +113,7 @@ public class Game{
     for (Zombie z : zombies) {
         z.update(findPlantInLane(z));
         if(z.isOnLastColumn()) {
-          PvZ6.gameOver = true;
+          PvZ6.setGameOver(true);
         }
     }
 
